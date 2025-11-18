@@ -168,7 +168,7 @@ class Lattice_Model:
         self.disjoint_cluster = nk.graph.disjoint_union(self.graph, self.graph).edges() #used when spin_conservation is True
         self.complete_cluster = igraph.Graph.Full(self.graph.n_nodes*2).get_edgelist() #otherwise
         if spin_conservation:
-            self.hi=nk.hilbert.SpinOrbitalFermions(self.graph.n_nodes,s=s,n_fermions_per_spin=([int(n_fermions/2),int(n_fermions/2)]))
+            self.hi=nk.hilbert.SpinOrbitalFermions(self.graph.n_nodes, s=s, n_fermions_per_spin=([int(n_fermions/2),int(n_fermions/2)]))
         else:
             self.hi =nk.hilbert.SpinOrbitalFermions(self.graph.n_nodes, s=s, n_fermions=n_fermions)
         self._H = None
@@ -531,7 +531,7 @@ def bond_dens(MCstate, graph):
         bond_sigma.append(MCstate.expect(bond).Sigma.item())
     return bond_density,bond_sigma
     
-def flux_dens(MCstate, graph):
+def current_dens(MCstate, graph):
     hi=MCstate.hilbert
     flux_density = []
     flux_sigma = []
@@ -541,7 +541,17 @@ def flux_dens(MCstate, graph):
         flux_density.append(MCstate.expect(flux).mean.imag.item())
         flux_sigma.append(MCstate.expect(flux).Sigma.item())
     return flux_density,flux_sigma
-
+    
+def polarized_current_dens(MCstate, graph, s=1):
+    hi=MCstate.hilbert
+    flux_density = []
+    flux_sigma = []
+    for i in graph.edges():
+        flux = cdag(hi, i[1], s) * c(hi, i[0], s) - cdag(hi, i[0], s) * c(hi, i[1], s) 
+        flux_density.append(MCstate.expect(flux).mean.imag.item())
+        flux_sigma.append(MCstate.expect(flux).Sigma.item())
+    return flux_density,flux_sigma
+    
 #Correlation Function
 def correlation(vstate, op1, op2, connect=True):
     if connect:

@@ -5,7 +5,7 @@
 #SBATCH --ntasks=1                         # single rank
 #SBATCH --ntasks-per-node=1                # Request 1 tasks per node
 #SBATCH --gres=gpu:1                       # Request 1 V100 GPU
-#SBATCH --cpus-per-task=6                  # optional, still needed for data loading etc
+#SBATCH --cpus-per-task=8                  # optional, still needed for data loading etc
 #SBATCH --time=12:00:00                    # Corrected time limit syntax
 #SBATCH --qos=inferno                      # QoS specification   
 #SBATCH --output=Report-%j.out             # Corrected output file syntax
